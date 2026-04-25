@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Crop Recommendation - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fdfdfd 0%, #1bc42c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .language-selector {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .language-selector button {
+            margin: 0 5px;
+            padding: 5px 15px;
+            border: none;
+            background: #f0f0f0;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .language-selector button.active {
+            background: #3bff4e;
+            color: white;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #28f52f;
+        }
+        
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background: #32f43f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button[type="submit"]:hover {
+            background: #55d359;
+        }
+        
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .toggle {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        
+        .toggle a {
+            color: #667eea;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        
+        .forgot-password {
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .forgot-password a {
+            color: #667eea;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 14px;
+        }
+        
+        #forgotPasswordForm {
+            display: none;
+        }
+        
+        .back-to-login {
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .back-to-login a {
+            color: #667eea;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="language-selector">
+            <button onclick="setLanguage('en')" id="btn-en" class="active">English</button>
+            <button onclick="setLanguage('hi')" id="btn-hi">हिंदी</button>
+            <button onclick="setLanguage('te')" id="btn-te">తెలుగు</button>
+        </div>
+        
+        <h2 id="title">🌾 Smart Crop Recommendation</h2>
+        
+        <!-- Login/Register Form -->
+        <form id="authForm" onsubmit="return false;">
+            <div class="form-group">
+                <label id="emailLabel">Email</label>
+                <input type="email" id="loginEmail" required>
+            </div>
+            
+            <div class="form-group">
+                <label id="passwordLabel">Password</label>
+                <input type="password" id="loginPassword" required>
+            </div>
+            
+            <div class="form-group" id="nameGroup" style="display: none;">
+                <label id="nameLabel">Full Name</label>
+                <input type="text" id="registerName">
+            </div>
+            
+            <button type="submit" id="submitBtn" onclick="handleSubmit()">Login</button>
+        </form>
+        
+        <!-- Forgot Password Form -->
+        <form id="forgotPasswordForm" onsubmit="return false;">
+            <div class="form-group">
+                <label id="fpEmailLabel">Email</label>
+                <input type="email" id="fpEmail" required>
+            </div>
+            
+            <div class="form-group">
+                <label id="fpNameLabel">Full Name (as registered)</label>
+                <input type="text" id="fpName" required>
+            </div>
+            
+            <div class="form-group">
+                <label id="fpNewPasswordLabel">New Password</label>
+                <input type="password" id="fpNewPassword" required>
+            </div>
+            
+            <button type="submit" id="fpSubmitBtn" onclick="resetPassword()">Reset Password</button>
+            
+            <div class="back-to-login">
+                <a id="backToLogin" onclick="showLoginForm()">← Back to Login</a>
+            </div>
+        </form>
+        
+        <div id="message" class="message" style="display: none;"></div>
+        
+        <div class="toggle" id="authToggle">
+            <span id="toggleText">Don't have an account? </span>
+            <a id="toggleLink" onclick="toggleMode()">Register</a>
+        </div>
+        
+        <div class="forgot-password" id="forgotPasswordLink">
+            <a onclick="showForgotPassword()">Forgot Password?</a>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'en';
+        let isLoginMode = true;
+        
+        const translations = {
+            en: {
+                title: "🌾 Smart Crop Recommendation",
+                email: "Email",
+                password: "Password",
+                name: "Full Name",
+                login: "Login",
+                register: "Register",
+                noAccount: "Don't have an account? ",
+                hasAccount: "Already have an account? ",
+                successLogin: "Login successful! Redirecting...",
+                successRegister: "Registration successful! Please login.",
+                failLogin: "Invalid email or password!",
+                failRegister: "Please fill all fields!",
+                exists: "Email already registered!"
+            },
+            hi: {
+                title: "🌾 स्मार्ट फसल अनुशंसा",
+                email: "ईमेल",
+                password: "पासवर्ड",
+                name: "पूरा नाम",
+                login: "लॉगिन",
+                register: "पंजीकरण",
+                noAccount: "खाता नहीं है? ",
+                hasAccount: "पहले से खाता है? ",
+                successLogin: "लॉगिन सफल! पुनर्निर्देशित...",
+                successRegister: "पंजीकरण सफल! कृपया लॉगिन करें।",
+                failLogin: "अमान्य ईमेल या पासवर्ड!",
+                failRegister: "कृपया सभी फ़ील्ड भरें!",
+                exists: "ईमेल पहले से पंजीकृत!"
+            },
+            te: {
+                title: "🌾 స్మార్ట్ పంట సిఫార్సు",
+                email: "ఇమెయిల్",
+                password: "పాస్వర్డ్",
+                name: "పూర్తి పేరు",
+                login: "లాగిన్",
+                register: "నమోదు",
+                noAccount: "ఖాతా లేదా? ",
+                hasAccount: "ఇప్పటికే ఖాతా ఉందా? ",
+                successLogin: "లాగిన్ విజయవంతం! మళ్ళీ దారిమారుస్తోంది...",
+                successRegister: "నమోదు విజయవంతం! దయచేసి లాగిన్ అవ్వండి।",
+                failLogin: "చెల్లని ఇమెయిల్ లేదా పాస్వర్డ్!",
+                failRegister: "దయచేసి అన్ని ఫీల్డ్‌లను పూరించండి!",
+                exists: "ఇమెయిల్ ఇప్పటికే నమోదైంది!"
+            }
+        };
+        
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.language-selector button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('btn-' + lang).classList.add('active');
+            
+            const t = translations[lang];
+            document.getElementById('title').textContent = t.title;
+            document.getElementById('emailLabel').textContent = t.email;
+            document.getElementById('passwordLabel').textContent = t.password;
+            document.getElementById('nameLabel').textContent = t.name;
+            document.getElementById('submitBtn').textContent = isLoginMode ? t.login : t.register;
+            document.getElementById('toggleText').textContent = isLoginMode ? t.noAccount : t.hasAccount;
+            document.getElementById('toggleLink').textContent = isLoginMode ? t.register : t.login;
+        }
+        
+        function toggleMode() {
+            isLoginMode = !isLoginMode;
+            const t = translations[currentLang];
+            document.getElementById('nameGroup').style.display = isLoginMode ? 'none' : 'block';
+            document.getElementById('submitBtn').textContent = isLoginMode ? t.login : t.register;
+            document.getElementById('toggleText').textContent = isLoginMode ? t.noAccount : t.hasAccount;
+            document.getElementById('toggleLink').textContent = isLoginMode ? t.register : t.login;
+            document.getElementById('message').style.display = 'none';
+        }
+        
+        function showMessage(text, isSuccess) {
+            const msg = document.getElementById('message');
+            msg.textContent = text;
+            msg.className = 'message ' + (isSuccess ? 'success' : 'error');
+            msg.style.display = 'block';
+        }
+        
+        function login() {
+            const t = translations[currentLang];
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                showMessage(t.failRegister, false);
+                return;
+            }
+            
+            const user = JSON.parse(localStorage.getItem(email));
+            
+            if (user && user.password === password) {
+                showMessage(t.successLogin, true);
+                localStorage.setItem('currentUser', email);
+                localStorage.setItem('selectedLanguage', currentLang);
+                setTimeout(function() {
+                    window.location.href = '?user=' + encodeURIComponent(email) + '&lang=' + encodeURIComponent(currentLang);
+                }, 1000);
+            } else {
+                showMessage(t.failLogin, false);
+            }
+        }
+        
+        function register() {
+            const t = translations[currentLang];
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const name = document.getElementById('registerName').value;
+            
+            if (!email || !password || !name) {
+                showMessage(t.failRegister, false);
+                return;
+            }
+            
+            if (localStorage.getItem(email)) {
+                showMessage(t.exists, false);
+                return;
+            }
+            
+            const user = {
+                email: email,
+                password: password,
+                name: name
+            };
+            
+            localStorage.setItem(email, JSON.stringify(user));
+            showMessage(t.successRegister, true);
+            setTimeout(toggleMode, 1500);
+        }
+        
+        // Override the form submission
+        document.getElementById('authForm').onsubmit = function() {
+            if (isLoginMode) {
+                login();
+            } else {
+                register();
+            }
+            return false;
+        };
+        
+        // Forgot Password functions
+        function showForgotPassword() {
+            document.getElementById('authForm').style.display = 'none';
+            document.getElementById('forgotPasswordForm').style.display = 'block';
+            document.getElementById('authToggle').style.display = 'none';
+            document.getElementById('forgotPasswordLink').style.display = 'none';
+            document.getElementById('message').style.display = 'none';
+        }
+        
+        function showLoginForm() {
+            document.getElementById('authForm').style.display = 'block';
+            document.getElementById('forgotPasswordForm').style.display = 'none';
+            document.getElementById('authToggle').style.display = 'block';
+            document.getElementById('forgotPasswordLink').style.display = 'block';
+            document.getElementById('message').style.display = 'none';
+        }
+        
+        function resetPassword() {
+            const t = translations[currentLang];
+            const email = document.getElementById('fpEmail').value;
+            const name = document.getElementById('fpName').value;
+            const newPassword = document.getElementById('fpNewPassword').value;
+            
+            if (!email || !name || !newPassword) {
+                showMessage(t.failRegister, false);
+                return;
+            }
+            
+            const user = JSON.parse(localStorage.getItem(email));
+            
+            if (!user) {
+                showMessage("Email not registered!", false);
+                return;
+            }
+            
+            if (user.name !== name) {
+                showMessage("Name does not match our records!", false);
+                return;
+            }
+            
+            // Update password
+            user.password = newPassword;
+            localStorage.setItem(email, JSON.stringify(user));
+            
+            showMessage("Password reset successful! Please login with your new password.", true);
+            setTimeout(showLoginForm, 2000);
+        }
+        
+        function handleSubmit() {
+            if (isLoginMode) {
+                login();
+            } else {
+                register();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+streamlit
+pillow
+pandas
+folium
+streamlit_folium
+requests
+numpy
+scikit-learn
